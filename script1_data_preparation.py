@@ -30,7 +30,7 @@ from sklearn.preprocessing import StandardScaler
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-RAW_DIR  = Path("rawSP500data")
+RAW_DIR  = Path("updatedTickerData/updatedTickerData")
 PROC_DIR = Path("processed")
 
 MARKET_OPEN  = "09:30"
@@ -66,7 +66,8 @@ def compute_log_returns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["log_return"] = np.log(df["Close"] / df["Close"].shift(1))
 
-    session_start = df.index.normalize() != df.index.normalize().shift(1)
+    dates = pd.Series(df.index.normalize(), index=df.index)
+    session_start = dates != dates.shift(1)
     df.loc[session_start, "log_return"] = np.nan
 
     return df[["log_return"]]
