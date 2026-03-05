@@ -2,3 +2,5 @@
 **/.venv/
 
 **/updatedTickerData
+**/processed
+**/labeled

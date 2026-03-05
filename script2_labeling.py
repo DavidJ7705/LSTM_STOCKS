@@ -171,6 +171,11 @@ def main() -> None:
             ticker = path.stem
 
             df = pd.read_csv(path, parse_dates=["Date"], index_col="Date")
+            
+            # Skip empty files
+            if len(df) == 0:
+                continue
+                
             labeled = label_ticker(df)
             labeled.to_csv(LABELED_DIR / split / f"{ticker}.csv")
 
@@ -179,6 +184,10 @@ def main() -> None:
             buy_n  = counts.get(BUY,  0)
             sell_n = counts.get(SELL, 0)
             total  = len(labeled)
+            
+            if total == 0:
+                continue
+                
             print(
                 f"  {ticker:10s}  total={total:7,}  "
                 f"HOLD={hold_n:6,} ({100*hold_n/total:5.1f}%)  "
