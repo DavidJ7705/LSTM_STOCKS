@@ -185,6 +185,10 @@ def main() -> None:
             for path in tqdm(src_files, desc=split, unit="ticker"):
                 ticker = path.stem
                 df = pd.read_csv(path, parse_dates=["Date"], index_col="Date")
+                
+                # Ensure index is DatetimeIndex
+                if not isinstance(df.index, pd.DatetimeIndex):
+                    df.index = pd.to_datetime(df.index)
 
                 X, y = extract_sequences(df, SEQ_LEN, STRIDE)
                 if len(X) == 0:
